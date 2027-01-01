@@ -1,221 +1,2874 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111111" />
-  <meta name="description" content="Ilamehal — learn, grow, and move forward with confidence." />
-  <title>Ilamehal | Learn. Grow. Achieve.</title>
-  <style>
-    :root {
-      --black: #101010;
-      --black-soft: #171717;
-      --panel: #202020;
-      --grey: #a7a7a7;
-      --grey-light: #d6d6d6;
-      --white: #f5f5f5;
-      --line: rgba(255,255,255,.12);
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(var(--max), calc(100% - 48px)); margin: auto; }
-    .announcement {
-      text-align: center; padding: 9px 16px; background: #242424;
-      color: #c7c7c7; font-size: .78rem; letter-spacing: .08em;
-      border-bottom: 1px solid var(--line);
-    }
-    header {
-      position: sticky; top: 0; z-index: 20; background: rgba(16,16,16,.9);
-      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-size: 1.55rem; font-weight: 800; letter-spacing: .13em; }
-    .brand span { color: #999; }
-    .nav-links { display: flex; align-items: center; gap: 32px; color: #c5c5c5; font-size: .9rem; }
-    .nav-links a:hover, .footer-links a:hover { color: white; }
-    .nav-cta, .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid #777; padding: 12px 20px; border-radius: 5px;
-      font-weight: 650; font-size: .9rem; transition: .2s ease; cursor: pointer;
-    }
-    .nav-cta:hover, .btn-primary:hover { background: #dedede; color: #111; border-color: #dedede; }
-    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 1.55rem; cursor: pointer; }
-    .hero { padding: 112px 0 104px; position: relative; overflow: hidden; }
-    .hero:before {
-      content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%;
-      right: -190px; top: -240px; background: radial-gradient(circle, rgba(160,160,160,.16), transparent 68%);
-      pointer-events: none;
-    }
-    .eyebrow { color: #aaa; text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; font-weight: 700; }
-    h1 { max-width: 850px; font-size: clamp(3.1rem, 8vw, 6.6rem); line-height: .99; letter-spacing: -.065em; margin: 24px 0; }
-    h1 span { color: #8e8e8e; }
-    .hero-copy { max-width: 590px; color: #b7b7b7; font-size: 1.08rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
-    .btn-primary { background: var(--white); color: #111; border-color: var(--white); }
-    .btn-secondary { color: var(--white); border-color: #555; }
-    .btn-secondary:hover { border-color: #ddd; background: #222; }
-    .hero-note { margin-top: 58px; display: flex; align-items: center; gap: 14px; color: #858585; font-size: .78rem; letter-spacing: .04em; }
-    .hero-note:before { content: ""; width: 42px; height: 1px; background: #777; }
-    section { padding: 88px 0; border-top: 1px solid var(--line); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
-    h2 { font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -.045em; line-height: 1.1; margin-top: 12px; }
-    .section-intro { color: #a5a5a5; max-width: 430px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { padding: 30px; min-height: 240px; background: linear-gradient(145deg, #222, #171717); border: 1px solid var(--line); border-radius: 8px; }
-    .card-number { color: #777; font-size: .75rem; letter-spacing: .12em; }
-    .card h3 { font-size: 1.3rem; margin: 35px 0 10px; }
-    .card p { color: #a7a7a7; font-size: .94rem; }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
-    .about-copy { color: #b1b1b1; font-size: 1.04rem; }
-    .about-copy p + p { margin-top: 18px; }
-    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
-    .value { border-top: 1px solid #555; padding-top: 13px; color: #dedede; font-size: .9rem; }
-    .contact-panel { padding: 52px; border: 1px solid #444; border-radius: 9px; background: linear-gradient(120deg, #252525, #151515); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
-    .contact-panel p { color: #aaa; margin-top: 12px; max-width: 540px; }
-    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #858585; font-size: .82rem; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-links { display: flex; gap: 22px; }
-    @media (max-width: 760px) {
-      .container { width: min(100% - 36px, var(--max)); }
-      .nav { min-height: 68px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px 24px 26px;
-        background: #151515; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 19px;
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IlamMehal — Online Quran, Urdu, Islamiyat &amp; History Female Teachers from Pakistan</title>
+    <meta
+      name="description"
+      content="IlamMehal connects overseas Pakistani families in the UK, USA, Canada, UAE, Australia & Europe with verified female teachers from Pakistan for 1-on-1 online Quran, Urdu, Islamiyat, and History classes."
+    />
+    <meta name="theme-color" content="#070708" />
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="IlamMehal — Online Quran, Urdu, Islamiyat &amp; History" />
+    <meta
+      property="og:description"
+      content="Verified female teachers from Pakistan teaching overseas Pakistani children 1-on-1 online. Free 20–30 min trial class available."
+    />
+    <meta property="og:site_name" content="IlamMehal" />
+
+    <!-- Inline Monochrome SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%230b0c0e' stroke='%239ca3af' stroke-width='2.5'/%3E%3Cpath d='M16 21c6 0 11 2 16 6 5-4 10-6 16-6v24c-6 0-11 2-16 5-5-3-10-5-16-5V21z' fill='none' stroke='%23f3f4f6' stroke-width='3' stroke-linejoin='round'/%3E%3Cline x1='32' y1='27' x2='32' y2='50' stroke='%23d1d5db' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='14.5' r='2.8' fill='%23e5e7eb'/%3E%3C/svg%3E"
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         ILAMMEHAL — OBSIDIAN BLACK & GRAPHITE SILVER LUXURY DESIGN SYSTEM
+         ===================================================================== */
+      :root {
+        --bg-void: #060607;
+        --bg-obsidian: #0b0c0e;
+        --bg-charcoal: #121317;
+        --bg-graphite: #191b20;
+        --bg-elevated: #202329;
+
+        --surface-glass: rgba(22, 24, 29, 0.72);
+        --surface-glass-strong: rgba(16, 17, 21, 0.88);
+
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-medium: rgba(255, 255, 255, 0.15);
+        --border-bright: rgba(255, 255, 255, 0.32);
+
+        --text-pure: #f8f9fb;
+        --text-silver: #d4d7de;
+        --text-ash: #979da9;
+        --text-muted: #6c727f;
+
+        --accent-platinum: linear-gradient(135deg, #ffffff 0%, #c8cdd6 55%, #8f96a3 100%);
+        --accent-gunmetal: linear-gradient(135deg, #272a31 0%, #15171c 100%);
+
+        --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+        --shadow-glow: 0 0 60px rgba(255, 255, 255, 0.06);
+
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
       }
-      .nav-links.open { display: flex; }
-      .nav-cta { display: none; }
-      .hero { padding: 86px 0 75px; }
-      .section-head, .about-grid, .contact-panel { display: block; }
-      .section-intro { margin-top: 18px; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: 190px; }
-      .about-copy { margin-top: 25px; }
-      .contact-panel { padding: 30px 24px; }
-      .contact-panel .btn { margin-top: 24px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
-</head>
-<body>
-  <div class="announcement">A NEW SPACE TO LEARN, CONNECT & GROW</div>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Ilamehal home">ILA<span>MEHAL</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#what-we-do">What we do</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="nav-cta" href="#contact">Get in touch ↗</a>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home" style="border-top:0">
-      <div class="container">
-        <div class="eyebrow">Welcome to Ilamehal</div>
-        <h1>Learn with purpose.<br><span>Grow with confidence.</span></h1>
-        <p class="hero-copy">A place for curious minds, meaningful learning, and new possibilities. Explore ideas, build your skills, and take your next step with Ilamehal.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#about">Discover Ilamehal <span>↗</span></a>
-          <a class="btn btn-secondary" href="#what-we-do">Explore what we do</a>
-        </div>
-        <div class="hero-note">LEARNING • OPPORTUNITY • COMMUNITY</div>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg-void);
+        color: var(--text-pure);
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.075), transparent 60%),
+          radial-gradient(ellipse 50% 40% at 85% 22%, rgba(160, 168, 184, 0.06), transparent 60%),
+          var(--bg-void);
+        color: var(--text-pure);
+        line-height: 1.62;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      [dir='rtl'] body,
+      .rtl-mode {
+        font-family: 'Noto Nastaliq Urdu', 'Amiri', 'Plus Jakarta Sans', serif;
+        line-height: 2;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-serif {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        letter-spacing: -0.01em;
+      }
+
+      .rtl-mode h1,
+      .rtl-mode h2,
+      .rtl-mode h3,
+      .rtl-mode .font-serif {
+        font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+        letter-spacing: 0;
+        line-height: 1.68;
+      }
+
+      .font-arabic {
+        font-family: 'Amiri', serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* Subtle Geometric Lattice Pattern */
+      .lattice-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.9'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z'/%3E%3Ccircle cx='36' cy='36' r='11'/%3E%3Cpath d='M36 14L58 36L36 58L14 36Z'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      /* ==================== NAVBAR ==================== */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(6, 6, 7, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .navbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 78px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .brand-emblem {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #1f2228, #0c0d10);
+        border: 1px solid var(--border-medium);
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.5);
+        flex-shrink: 0;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-name {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: var(--text-pure);
+      }
+
+      .brand-name span {
+        background: var(--accent-platinum);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .brand-sub {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-ash);
+        margin-top: 3px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-link {
+        padding: 8px 13px;
+        border-radius: var(--radius-pill);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text-silver);
+        transition: color 0.18s ease, background-color 0.18s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text-pure);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .select-pill {
+        padding: 7px 11px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-medium);
+        background: var(--bg-charcoal);
+        color: var(--text-pure);
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .select-pill:hover,
+      .select-pill:focus {
+        border-color: var(--border-bright);
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: var(--radius-pill);
+        background: var(--bg-charcoal);
+        border: 1px solid var(--border-medium);
+      }
+
+      .lang-switch button {
+        border: none;
+        background: transparent;
+        color: var(--text-ash);
+        padding: 4px 11px;
+        border-radius: var(--radius-pill);
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .lang-switch button.active {
+        background: var(--text-pure);
+        color: var(--bg-void);
+      }
+
+      .mobile-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid var(--border-medium);
+        background: var(--bg-charcoal);
+        color: var(--text-pure);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      /* ==================== BUTTONS ==================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 22px;
+        border-radius: 13px;
+        border: 1px solid transparent;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .btn-platinum {
+        background: linear-gradient(135deg, #ffffff 0%, #dcdde2 100%);
+        color: #070809;
+        box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14), inset 0 1px 0 #ffffff;
+      }
+
+      .btn-platinum:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 36px rgba(255, 255, 255, 0.22);
+      }
+
+      .btn-obsidian {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-pure);
+        border-color: var(--border-medium);
+      }
+
+      .btn-obsidian:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--border-bright);
+        transform: translateY(-2px);
+      }
+
+      .btn-sm {
+        padding: 9px 15px;
+        font-size: 0.82rem;
+        border-radius: 11px;
+      }
+
+      /* ==================== HERO ==================== */
+      .hero {
+        position: relative;
+        padding: 84px 0 72px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .hero-orb {
+        position: absolute;
+        width: 540px;
+        height: 540px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(160, 168, 184, 0.02) 45%, transparent 72%);
+        top: -160px;
+        right: -120px;
+        pointer-events: none;
+        filter: blur(8px);
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 15px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-medium);
+        color: var(--text-silver);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 22px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      }
+
+      .hero-title {
+        margin: 0 0 18px;
+        font-size: clamp(2.55rem, 5vw, 4.15rem);
+        font-weight: 700;
+        line-height: 1.06;
+        color: var(--text-pure);
+      }
+
+      .hero-title .silver-gradient {
+        background: linear-gradient(120deg, #ffffff 10%, #c4c9d4 52%, #7d8594 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-desc {
+        margin: 0 0 30px;
+        font-size: 1.04rem;
+        color: var(--text-ash);
+        max-width: 590px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 34px;
+      }
+
+      .hero-trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.82rem;
+        color: var(--text-silver);
+      }
+
+      .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .trust-item svg {
+        color: var(--text-pure);
+        opacity: 0.85;
+      }
+
+      /* Hero Monolith Glass Card */
+      .hero-monolith {
+        position: relative;
+        background: linear-gradient(160deg, rgba(28, 30, 36, 0.92), rgba(11, 12, 14, 0.96));
+        border: 1px solid var(--border-medium);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: var(--shadow-card), var(--shadow-glow);
+        overflow: hidden;
+      }
+
+      .hero-monolith::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 24px;
+        right: 24px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      }
+
+      .monolith-arabic {
+        font-family: 'Amiri', serif;
+        font-size: 2.35rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 0 0 6px;
+        background: var(--accent-platinum);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .monolith-sub {
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--text-ash);
+        margin: 0 0 22px;
+      }
+
+      .monolith-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+        margin-bottom: 22px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .stat-tile {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 16px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .stat-tile:hover {
+        border-color: var(--border-medium);
+        background: rgba(255, 255, 255, 0.055);
+      }
+
+      .stat-val {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--text-pure);
+      }
+
+      .stat-lbl {
+        font-size: 0.76rem;
+        color: var(--text-ash);
+        margin-top: 4px;
+      }
+
+      .monolith-badge {
+        margin-top: 16px;
+        padding: 11px 14px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.79rem;
+        color: var(--text-silver);
+      }
+
+      /* ==================== COUNTRIES STRIP ==================== */
+      .regions-strip {
+        padding: 24px 0;
+        background: var(--bg-obsidian);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .regions-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 14px;
+      }
+
+      .regions-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-inline-end: 8px;
+      }
+
+      .region-pill {
+        padding: 6px 13px;
+        border-radius: var(--radius-pill);
+        background: var(--bg-charcoal);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-silver);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* ==================== SECTIONS COMMON ==================== */
+      .section {
+        padding: 84px 0;
+        position: relative;
+      }
+
+      .section-alt {
+        background: var(--bg-obsidian);
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .section-head {
+        max-width: 680px;
+        margin-bottom: 42px;
+      }
+
+      .section-head.center {
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      .kicker {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-ash);
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 3.6vw, 2.9rem);
+        line-height: 1.1;
+        color: var(--text-pure);
+      }
+
+      .section-desc {
+        margin: 0;
+        font-size: 0.96rem;
+        color: var(--text-ash);
+      }
+
+      /* ==================== 4 SUBJECTS GRID ==================== */
+      .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .subject-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(165deg, var(--bg-graphite), var(--bg-charcoal));
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 26px 22px;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        overflow: hidden;
+      }
+
+      .subject-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .subject-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border-bright);
+        box-shadow: var(--shadow-card);
+      }
+
+      .subject-card:hover::before {
+        opacity: 1;
+      }
+
+      .subject-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .subject-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-medium);
+        display: grid;
+        place-items: center;
+        color: var(--text-pure);
+      }
+
+      .subject-arabic {
+        font-family: 'Amiri', serif;
+        font-size: 1.4rem;
+        color: var(--text-silver);
+      }
+
+      .subject-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.42rem;
+        color: var(--text-pure);
+      }
+
+      .subject-card p {
+        margin: 0 0 16px;
+        font-size: 0.86rem;
+        color: var(--text-ash);
+        flex: 1;
+      }
+
+      .subject-points {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--text-silver);
+      }
+
+      .subject-points li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .subject-points li::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--text-ash);
+        flex-shrink: 0;
+      }
+
+      .subject-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-pure);
+        background: transparent;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      /* ==================== TEACHERS SHOWCASE ==================== */
+      .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .filter-tab {
+        padding: 9px 18px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-medium);
+        background: var(--bg-charcoal);
+        color: var(--text-silver);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .filter-tab:hover {
+        border-color: var(--border-bright);
+        color: var(--text-pure);
+      }
+
+      .filter-tab.active {
+        background: var(--text-pure);
+        color: var(--bg-void);
+        border-color: var(--text-pure);
+      }
+
+      .teachers-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .teacher-card {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(160deg, var(--bg-graphite), var(--bg-charcoal));
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .teacher-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-bright);
+        box-shadow: var(--shadow-card);
+      }
+
+      .teacher-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #2b2f38, #14161b);
+        border: 1px solid var(--border-medium);
+        display: grid;
+        place-items: center;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-pure);
+        flex-shrink: 0;
+      }
+
+      .teacher-name {
+        margin: 0;
+        font-size: 1.24rem;
+        color: var(--text-pure);
+      }
+
+      .teacher-loc {
+        font-size: 0.78rem;
+        color: var(--text-ash);
+      }
+
+      .rating-pill {
+        margin-inline-start: auto;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-medium);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-pure);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .tag {
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-subtle);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-silver);
+      }
+
+      .tag.verified {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: var(--border-medium);
+        color: var(--text-pure);
+      }
+
+      .teacher-qual {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-silver);
+        margin-bottom: 8px;
+      }
+
+      .teacher-bio {
+        margin: 0 0 16px;
+        font-size: 0.85rem;
+        color: var(--text-ash);
+        flex: 1;
+      }
+
+      .teacher-meta {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid var(--border-subtle);
+        font-size: 0.78rem;
+        color: var(--text-silver);
+        margin-bottom: 16px;
+      }
+
+      .teacher-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .price-big {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text-pure);
+      }
+
+      .price-sub {
+        font-size: 0.73rem;
+        color: var(--text-ash);
+      }
+
+      /* ==================== PKT TIMEZONE CONVERTER ==================== */
+      .tz-box {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 32px;
+        align-items: center;
+        background: linear-gradient(155deg, #17191f, #0d0e11);
+        border: 1px solid var(--border-medium);
+        border-radius: 28px;
+        padding: 36px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .clocks-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .clock-pill {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 12px 16px;
+        min-width: 155px;
+      }
+
+      .clock-pill small {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-ash);
+      }
+
+      .clock-pill strong {
+        font-size: 1.08rem;
+        color: var(--text-pure);
+      }
+
+      .tz-panel {
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 24px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .field-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-silver);
+        margin-bottom: 6px;
+      }
+
+      .field-control {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-medium);
+        background: var(--bg-charcoal);
+        color: var(--text-pure);
+        font-size: 0.88rem;
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .field-control:focus {
+        border-color: var(--border-bright);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+      }
+
+      .tz-output {
+        margin-top: 16px;
+        padding: 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-medium);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .tz-time-display {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.95rem;
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--text-pure);
+      }
+
+      .tz-hint {
+        font-size: 0.78rem;
+        color: var(--text-silver);
+        margin-top: 4px;
+      }
+
+      /* ==================== PLANS / PRICING ==================== */
+      .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .plan-card {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(165deg, var(--bg-charcoal), var(--bg-obsidian));
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 30px 26px;
+        position: relative;
+      }
+
+      .plan-card.featured {
+        background: linear-gradient(165deg, #21242b, #111317);
+        border-color: var(--border-bright);
+        box-shadow: var(--shadow-card), 0 0 50px rgba(255, 255, 255, 0.07);
+      }
+
+      .plan-pill {
+        position: absolute;
+        top: 18px;
+        inset-inline-end: 18px;
+        padding: 4px 11px;
+        border-radius: var(--radius-pill);
+        background: var(--text-pure);
+        color: var(--bg-void);
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .plan-name {
+        font-size: 1.45rem;
+        margin: 0 0 6px;
+        color: var(--text-pure);
+      }
+
+      .plan-sub {
+        font-size: 0.84rem;
+        color: var(--text-ash);
+        margin: 0 0 20px;
+      }
+
+      .plan-price {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 2.55rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--text-pure);
+        margin-bottom: 6px;
+      }
+
+      .plan-pkr {
+        font-size: 0.78rem;
+        color: var(--text-ash);
+        margin-bottom: 22px;
+      }
+
+      .plan-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.86rem;
+        color: var(--text-silver);
+        flex: 1;
+      }
+
+      .plan-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .check-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid var(--border-medium);
+        display: grid;
+        place-items: center;
+        font-size: 0.68rem;
+        color: var(--text-pure);
+        flex-shrink: 0;
+      }
+
+      /* ==================== STEPS & TESTIMONIALS ==================== */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .step-card {
+        background: var(--bg-charcoal);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+
+      .step-num {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        line-height: 1;
+        margin-bottom: 14px;
+      }
+
+      .step-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.38rem;
+        color: var(--text-pure);
+      }
+
+      .step-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-ash);
+      }
+
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .review-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: linear-gradient(160deg, var(--bg-graphite), var(--bg-charcoal));
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+      }
+
+      .stars {
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+        color: var(--text-pure);
+      }
+
+      .review-text {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-silver);
+        flex: 1;
+      }
+
+      .review-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .review-foot strong {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--text-pure);
+      }
+
+      .review-foot span {
+        font-size: 0.76rem;
+        color: var(--text-ash);
+      }
+
+      /* ==================== FAQ ==================== */
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .faq-item {
+        background: var(--bg-charcoal);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.2s ease;
+      }
+
+      .faq-item.open {
+        border-color: var(--border-bright);
+      }
+
+      .faq-btn {
+        width: 100%;
+        padding: 19px 22px;
+        background: transparent;
+        border: none;
+        color: var(--text-pure);
+        font-size: 0.93rem;
+        font-weight: 700;
+        text-align: start;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        cursor: pointer;
+      }
+
+      .faq-icon {
+        font-size: 1.1rem;
+        color: var(--text-ash);
+        transition: transform 0.2s ease;
+      }
+
+      .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        color: var(--text-pure);
+      }
+
+      .faq-body {
+        display: none;
+        padding: 0 22px 20px;
+        font-size: 0.87rem;
+        color: var(--text-ash);
+      }
+
+      .faq-item.open .faq-body {
+        display: block;
+      }
+
+      /* ==================== ENROLLMENT / BOOKING SECTION ==================== */
+      .booking-wrap {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 34px;
+        align-items: start;
+        background: linear-gradient(160deg, #191b21, #0c0d10);
+        border: 1px solid var(--border-medium);
+        border-radius: 28px;
+        padding: 38px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .tab-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 4px;
+        border-radius: 14px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        margin-bottom: 20px;
+      }
+
+      .tab-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-ash);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .tab-btn.active {
+        background: var(--text-pure);
+        color: var(--bg-void);
+      }
+
+      .pill-checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill-check {
+        padding: 7px 14px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-medium);
+        background: var(--bg-charcoal);
+        color: var(--text-silver);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .pill-check.selected {
+        background: var(--text-pure);
+        color: var(--bg-void);
+        border-color: var(--text-pure);
+      }
+
+      .form-success {
+        display: none;
+        padding: 24px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-bright);
+        text-align: center;
+      }
+
+      .form-success.visible {
+        display: block;
+      }
+
+      /* ==================== FOOTER ==================== */
+      .footer {
+        background: #040405;
+        border-top: 1px solid var(--border-subtle);
+        padding: 56px 0 30px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 32px;
+        margin-bottom: 36px;
+      }
+
+      .footer-title {
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-silver);
+        margin: 0 0 14px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--text-ash);
+        font-size: 0.86rem;
+        cursor: pointer;
+        text-align: start;
+        transition: color 0.16s ease;
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--text-pure);
+      }
+
+      .footer-bottom {
+        padding-top: 22px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.79rem;
+        color: var(--text-muted);
+      }
+
+      /* ==================== MODAL ==================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(0, 0, 0, 0.76);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 600px;
+        max-height: 88vh;
+        overflow-y: auto;
+        background: var(--bg-charcoal);
+        border: 1px solid var(--border-medium);
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: var(--shadow-card);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .modal-head h3 {
+        margin: 0;
+        font-size: 1.55rem;
+      }
+
+      .close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid var(--border-medium);
+        background: var(--bg-graphite);
+        color: var(--text-pure);
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      /* ==================== SCROLL REVEAL ==================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ==================== RESPONSIVE ==================== */
+      @media (max-width: 1080px) {
+        .subjects-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .teachers-grid,
+        .plans-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid,
+        .tz-box,
+        .booking-wrap,
+        .steps-grid,
+        .reviews-grid,
+        .faq-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .mobile-toggle {
+          display: inline-flex;
+        }
+
+        .nav-menu {
+          display: none;
+          position: absolute;
+          top: 78px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          background: rgba(9, 10, 12, 0.98);
+          border-bottom: 1px solid var(--border-medium);
+          padding: 16px 22px 22px;
+          gap: 10px;
+        }
+
+        .nav-menu.open {
+          display: flex;
+        }
+
+        .nav-controls {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding-top: 8px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .subjects-grid,
+        .teachers-grid,
+        .plans-grid,
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 54px 0 50px;
+        }
+
+        .tz-box,
+        .booking-wrap {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f9fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5.5C5.2 5.5 8.5 6.8 12 9.2C15.5 6.8 18.8 5.5 22 5.5V19C18.8 19 15.5 20.2 12 22C8.5 20.2 5.2 19 2 19V5.5Z" />
+              <line x1="12" y1="9.2" x2="12" y2="22" />
+              <circle cx="12" cy="3.2" r="1.4" fill="#d4d7de" stroke="none" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Ilam<span>Mehal</span></span>
+            <span class="brand-sub" data-i18n="brandSub">Palace of Knowledge • Online Academy</span>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+          ☰
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Primary">
+          <a href="#subjects" class="nav-link" data-i18n="navSubjects">Subjects</a>
+          <a href="#teachers" class="nav-link" data-i18n="navTeachers">Female Teachers</a>
+          <a href="#pkt-tool" class="nav-link" data-i18n="navPkt">PKT Converter</a>
+          <a href="#plans" class="nav-link" data-i18n="navPlans">Tuition Plans</a>
+          <a href="#faq" class="nav-link" data-i18n="navFaq">FAQ</a>
+
+          <div class="nav-controls">
+            <select id="currencySelect" class="select-pill" aria-label="Select Currency">
+              <option value="PKR">PKR (Rs)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="USD">USD ($)</option>
+              <option value="CAD">CAD ($)</option>
+              <option value="AED">AED</option>
+              <option value="AUD">AUD ($)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+
+            <div class="lang-switch" role="group" aria-label="Language Switch">
+              <button type="button" class="active" data-lang="en">EN</button>
+              <button type="button" data-lang="ur">اردو</button>
+            </div>
+
+            <a href="#book-trial" class="btn btn-platinum btn-sm" data-i18n="navCta">Book Free Trial</a>
+          </div>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section id="about">
-      <div class="container about-grid">
+    <!-- ==================== HERO ==================== -->
+    <section id="top" class="hero">
+      <div class="lattice-bg" aria-hidden="true"></div>
+      <div class="hero-orb" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
         <div>
-          <div class="eyebrow">01 / Our story</div>
-          <h2>A thoughtful space for learning and possibility.</h2>
-        </div>
-        <div class="about-copy">
-          <p>Ilamehal is built around a simple belief: learning can open doors. We want to make knowledge feel approachable, encourage curiosity, and help people move forward one step at a time.</p>
-          <p>Whether you are exploring something new or strengthening what you already know, this is a space to begin, discover, and keep growing.</p>
-          <div class="values">
-            <div class="value">01 — Learn continuously</div>
-            <div class="value">02 — Stay curious</div>
-            <div class="value">03 — Grow together</div>
-            <div class="value">04 — Create possibilities</div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="heroEyebrow">Verified Pakistani Female Tutors • Overseas Homes Worldwide</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="heroTitleA">Timeless</span>
+            <span class="silver-gradient" data-i18n="heroTitleB">Quran, Urdu, Islamiyat &amp; History</span>
+            <span data-i18n="heroTitleC">Classes for Overseas Pakistani Children</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="heroDesc">
+            IlamMehal connects Pakistani families living in the UK, USA, Canada, UAE, Australia, and Europe with verified female teachers from Pakistan for warm, structured 1-on-1 online lessons at flexible PKT schedules.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#book-trial" class="btn btn-platinum" data-i18n="heroBtnPrimary">Book Free 30-Min Trial →</a>
+            <a href="#teachers" class="btn btn-obsidian" data-i18n="heroBtnSecondary">Meet Female Teachers</a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="trust1">100% Verified Female Teachers (PK)</span>
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="trust2">Flexible Overseas + PKT Timings</span>
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="trust3">Free Trial Before Enrollment</span>
+            </span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="what-we-do">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">02 / The experience</div><h2>Make room for growth.</h2></div>
-          <p class="section-intro">A starting point for ideas, skills, and opportunities. More details about Ilamehal's programmes and resources can be added here as the project develops.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-number">01 / LEARN</div>
-            <h3>Explore knowledge</h3>
-            <p>Discover useful concepts and learning resources that help turn curiosity into understanding.</p>
-          </article>
-          <article class="card">
-            <div class="card-number">02 / DEVELOP</div>
-            <h3>Build your skills</h3>
-            <p>Keep developing your abilities through practice, consistency, and a willingness to try.</p>
-          </article>
-          <article class="card">
-            <div class="card-number">03 / CONNECT</div>
-            <h3>Find new possibilities</h3>
-            <p>Bring people and ideas together, share what you know, and take meaningful next steps.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <aside class="hero-monolith" aria-label="IlamMehal Highlights">
+          <p class="monolith-arabic" lang="ar" dir="rtl">عِلم مَحل</p>
+          <p class="monolith-sub" data-i18n="monolithSub">Faith • Language • Heritage • History Across Borders</p>
+          <div class="monolith-divider"></div>
 
-    <section id="contact">
-      <div class="container">
-        <div class="contact-panel">
-          <div>
-            <div class="eyebrow">03 / Start a conversation</div>
-            <h2>Let's grow something meaningful.</h2>
-            <p>Have a question, an idea, or want to know more about Ilamehal? Get in touch.</p>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-val">04</div>
+              <div class="stat-lbl" data-i18n="stat1">Core Subjects Taught</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">100%</div>
+              <div class="stat-lbl" data-i18n="stat2">Female Educators (PK)</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">15+</div>
+              <div class="stat-lbl" data-i18n="stat3">Overseas Countries</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-val">4.9★</div>
+              <div class="stat-lbl" data-i18n="stat4">Parent Satisfaction</div>
+            </div>
           </div>
-          <!-- Replace the email below with your official Ilamehal contact email when ready. -->
-          <a class="btn btn-primary" href="mailto:hello@ilammehal.com">Contact us ↗</a>
-        </div>
+
+          <div class="monolith-badge">
+            <span data-i18n="monolithLive">1-on-1 Live via Zoom &amp; WhatsApp</span>
+            <strong>PKT ↔ Global</strong>
+          </div>
+        </aside>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> Ilamehal. All rights reserved.</div>
-      <div class="footer-links"><a href="#about">About</a><a href="#what-we-do">Explore</a><a href="#contact">Contact</a></div>
+    <!-- ==================== GLOBAL COMMUNITIES STRIP ==================== -->
+    <div class="regions-strip">
+      <div class="container regions-inner">
+        <span class="regions-label" data-i18n="servingLabel">Trusted by Families In</span>
+        <span class="region-pill">🇬🇧 United Kingdom</span>
+        <span class="region-pill">🇺🇸 United States</span>
+        <span class="region-pill">🇨🇦 Canada</span>
+        <span class="region-pill">🇦🇪 UAE</span>
+        <span class="region-pill">🇦🇺 Australia</span>
+        <span class="region-pill">🇸🇦 Saudi Arabia</span>
+        <span class="region-pill">🇩🇪 Europe</span>
+      </div>
     </div>
-  </footer>
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
+
+    <!-- ==================== 4 CORE SUBJECTS ==================== -->
+    <section id="subjects" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker" data-i18n="subjKicker">Our Four Pillars of Learning</div>
+          <h2 class="section-title" data-i18n="subjTitle">Quran, Urdu, Islamiyat &amp; History</h2>
+          <p class="section-desc" data-i18n="subjDesc">
+            Thoughtfully crafted 1-on-1 lessons designed for children growing up abroad — blending authentic Islamic roots, confident Urdu fluency, and pride in Islamic &amp; Pakistani history.
+          </p>
+        </div>
+
+        <div class="subjects-grid">
+          <article class="subject-card reveal">
+            <div class="subject-top">
+              <div class="subject-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5.5C5.2 5.5 8.5 6.8 12 9.2C15.5 6.8 18.8 5.5 22 5.5V19C18.8 19 15.5 20.2 12 22C8.5 20.2 5.2 19 2 19V5.5Z"/><line x1="12" y1="9.2" x2="12" y2="22"/></svg>
+              </div>
+              <span class="subject-arabic" dir="rtl">القرآن الكريم</span>
+            </div>
+            <h3 data-i18n="sQuranTitle">Quran &amp; Tajweed</h3>
+            <p data-i18n="sQuranDesc">Patient, accurate recitation with proper makharij by certified Hafiza and Qaria female teachers.</p>
+            <ul class="subject-points">
+              <li>Noorani Qaida Foundations</li>
+              <li>Nazra Quran with Tajweed</li>
+              <li>Juz Amma &amp; Complete Hifz</li>
+            </ul>
+            <button type="button" class="subject-cta" onclick="selectSubjectAndBook('Quran')">
+              <span data-i18n="bookSubject">Book Free Trial</span><span>→</span>
+            </button>
+          </article>
+
+          <article class="subject-card reveal">
+            <div class="subject-top">
+              <div class="subject-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7M9 3v2c0 4.4-2.2 8-5 8"/><path d="M5 9c0 2.1 2.9 3.9 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
+              </div>
+              <span class="subject-arabic" dir="rtl">اُردو زبان</span>
+            </div>
+            <h3 data-i18n="sUrduTitle">Urdu Language</h3>
+            <p data-i18n="sUrduDesc">Help overseas-born children speak polite, confident Urdu with grandparents and read books effortlessly.</p>
+            <ul class="subject-points">
+              <li>Spoken &amp; Conversational Urdu</li>
+              <li>Haroof-e-Tahajji &amp; Story Reading</li>
+              <li>GCSE / O-Level Urdu Prep</li>
+            </ul>
+            <button type="button" class="subject-cta" onclick="selectSubjectAndBook('Urdu')">
+              <span data-i18n="bookSubject">Book Free Trial</span><span>→</span>
+            </button>
+          </article>
+
+          <article class="subject-card reveal">
+            <div class="subject-top">
+              <div class="subject-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.5-.8L12 3z"/></svg>
+              </div>
+              <span class="subject-arabic" dir="rtl">اسلامیات</span>
+            </div>
+            <h3 data-i18n="sIslTitle">Islamiyat &amp; Tarbiyah</h3>
+            <p data-i18n="sIslDesc">Practical Islamic character, daily worship, Seerah, and answering modern youth questions with wisdom.</p>
+            <ul class="subject-points">
+              <li>Masnoon Duas, Wudu &amp; Namaz</li>
+              <li>Prophets’ Stories &amp; Akhlaq</li>
+              <li>Cambridge O-Level Islamiyat (2058)</li>
+            </ul>
+            <button type="button" class="subject-cta" onclick="selectSubjectAndBook('Islamiyat')">
+              <span data-i18n="bookSubject">Book Free Trial</span><span>→</span>
+            </button>
+          </article>
+
+          <article class="subject-card reveal">
+            <div class="subject-top">
+              <div class="subject-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              </div>
+              <span class="subject-arabic" dir="rtl">تاریخ</span>
+            </div>
+            <h3 data-i18n="sHistTitle">Islamic &amp; Pakistani History</h3>
+            <p data-i18n="sHistDesc">Engaging visual storytelling covering Muslim heritage, civilization, and the roots of Pakistan.</p>
+            <ul class="subject-points">
+              <li>Khilafah &amp; Muslim Golden Age</li>
+              <li>Subcontinent &amp; Pakistan Movement</li>
+              <li>O-Level Pakistan Studies (2059)</li>
+            </ul>
+            <button type="button" class="subject-cta" onclick="selectSubjectAndBook('History')">
+              <span data-i18n="bookSubject">Book Free Trial</span><span>→</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERIFIED FEMALE TEACHERS ==================== -->
+    <section id="teachers" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="teachKicker">Handpicked Educators Across Pakistan</div>
+          <h2 class="section-title" data-i18n="teachTitle">Meet Verified Female Teachers</h2>
+          <p class="section-desc" data-i18n="teachDesc">
+            Filter our qualified female teachers from Lahore, Islamabad, Karachi, and Multan by subject and request a complimentary trial session directly.
+          </p>
+        </div>
+
+        <div class="filter-tabs" id="teacherFilters" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="All">All Subjects</button>
+          <button type="button" class="filter-tab" data-filter="Quran">Quran &amp; Tajweed</button>
+          <button type="button" class="filter-tab" data-filter="Urdu">Urdu Language</button>
+          <button type="button" class="filter-tab" data-filter="Islamiyat">Islamiyat</button>
+          <button type="button" class="filter-tab" data-filter="History">History</button>
+        </div>
+
+        <div class="teachers-grid" id="teachersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE PKT CONVERTER ==================== -->
+    <section id="pkt-tool" class="section">
+      <div class="container">
+        <div class="tz-box reveal">
+          <div>
+            <div class="kicker" data-i18n="tzKicker">Effortless Scheduling Across Time Zones</div>
+            <h2 class="section-title" data-i18n="tzTitle">Overseas ↔ Pakistan (PKT) Time Converter</h2>
+            <p class="section-desc" data-i18n="tzDesc">
+              Choose your region and ideal after-school class time to instantly see the matching Pakistan Standard Time (PKT) slot for your teacher.
+            </p>
+
+            <div class="clocks-row">
+              <div class="clock-pill">
+                <small>🇵🇰 Pakistan (PKT)</small>
+                <strong id="livePktClock">--:--</strong>
+              </div>
+              <div class="clock-pill">
+                <small id="liveRegionLabel">🇬🇧 United Kingdom</small>
+                <strong id="liveLocalClock">--:--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="tz-panel">
+            <div class="field-grid">
+              <div class="full">
+                <label for="tzRegion" class="field-label" data-i18n="tzRegionLabel">Your Overseas Region</label>
+                <select id="tzRegion" class="field-control">
+                  <option value="Europe/London" data-label="🇬🇧 United Kingdom" data-country="United Kingdom" data-tz="UK">🇬🇧 United Kingdom (London / Birmingham)</option>
+                  <option value="America/Toronto" data-label="🇨🇦 Canada / US East" data-country="Canada" data-tz="EST">🇨🇦 Canada &amp; USA East (Toronto / New York)</option>
+                  <option value="America/Chicago" data-label="🇺🇸 USA Central" data-country="United States" data-tz="CST">🇺🇸 USA Central (Houston / Dallas / Chicago)</option>
+                  <option value="America/Los_Angeles" data-label="🇺🇸 USA West" data-country="United States" data-tz="PST">🇺🇸 USA &amp; Canada West (LA / Vancouver)</option>
+                  <option value="Asia/Dubai" data-label="🇦🇪 UAE" data-country="United Arab Emirates" data-tz="UAE">🇦🇪 UAE (Dubai / Abu Dhabi)</option>
+                  <option value="Asia/Riyadh" data-label="🇸🇦 Saudi Arabia" data-country="Saudi Arabia" data-tz="KSA">🇸🇦 Saudi Arabia (Riyadh / Jeddah)</option>
+                  <option value="Europe/Berlin" data-label="🇩🇪 Europe" data-country="Germany" data-tz="CET">🇩🇪 Europe (Germany / Norway / France)</option>
+                  <option value="Australia/Sydney" data-label="🇦🇺 Australia" data-country="Australia" data-tz="AEST">🇦🇺 Australia (Melbourne / Sydney)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tzHour" class="field-label" data-i18n="tzTimeLabel">Preferred Local Time</label>
+                <select id="tzHour" class="field-control"></select>
+              </div>
+
+              <div>
+                <label for="tzMin" class="field-label">Minutes</label>
+                <select id="tzMin" class="field-control">
+                  <option value="0">:00</option>
+                  <option value="15">:15</option>
+                  <option value="30">:30</option>
+                  <option value="45">:45</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tz-output">
+              <div>
+                <div class="kicker" style="margin-bottom: 4px" data-i18n="tzEqLabel">Pakistan Time (PKT)</div>
+                <div class="tz-time-display" id="tzResult">--:-- PKT</div>
+                <div class="tz-hint" id="tzHint">Ideal match for female teachers in Pakistan</div>
+              </div>
+              <button type="button" class="btn btn-platinum btn-sm" id="useTimingBtn" data-i18n="tzUseBtn">
+                Use in Trial Form →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MONTHLY TUITION PLANS ==================== -->
+    <section id="plans" class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker" data-i18n="planKicker">Clear &amp; Honest Monthly Tuition</div>
+          <h2 class="section-title" data-i18n="planTitle">Flexible Plans for Every Family</h2>
+          <p class="section-desc" data-i18n="planDesc">
+            Switch currencies in the top bar anytime. Every plan begins with a free 20–30 minute trial class and direct monthly coordination.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card reveal">
+            <h3 class="plan-name" data-i18n="p1Name">Weekend &amp; Starter</h3>
+            <p class="plan-sub" data-i18n="p1Sub">Ideal for Urdu, Islamiyat, or History (2–3 days/wk)</p>
+            <div class="plan-price" data-pkr="22000">PKR 22,000/mo</div>
+            <div class="plan-pkr">Base: PKR 22,000 / month</div>
+            <ul class="plan-list">
+              <li><span class="check-dot">✓</span> 1-on-1 Dedicated Female Teacher (PK)</li>
+              <li><span class="check-dot">✓</span> 2–3 Live Sessions / Week (45 mins)</li>
+              <li><span class="check-dot">✓</span> Any 1 Subject (Quran, Urdu, Islamiyat or History)</li>
+              <li><span class="check-dot">✓</span> Free 25-Min Trial Session Included</li>
+            </ul>
+            <button type="button" class="btn btn-obsidian" onclick="choosePlan('Weekend & Starter (PKR 22,000/mo)')">
+              Start Free Trial
+            </button>
+          </article>
+
+          <article class="plan-card featured reveal">
+            <span class="plan-pill">Most Popular</span>
+            <h3 class="plan-name" data-i18n="p2Name">Daily Foundation</h3>
+            <p class="plan-sub" data-i18n="p2Sub">Best for Quran Tajweed + Urdu or Islamiyat (5 days/wk)</p>
+            <div class="plan-price" data-pkr="30000">PKR 30,000/mo</div>
+            <div class="plan-pkr">Base: PKR 30,000 / month</div>
+            <ul class="plan-list">
+              <li><span class="check-dot">✓</span> Certified Hafiza / Graduate Female Tutor</li>
+              <li><span class="check-dot">✓</span> 5 Live Sessions / Week (45 mins)</li>
+              <li><span class="check-dot">✓</span> Combine Up to 2 Subjects Seamlessly</li>
+              <li><span class="check-dot">✓</span> Weekly Parent Progress Updates</li>
+              <li><span class="check-dot">✓</span> Free 30-Min Trial + Easy Rescheduling</li>
+            </ul>
+            <button type="button" class="btn btn-platinum" onclick="choosePlan('Daily Foundation (PKR 30,000/mo)')">
+              Book Free Trial →
+            </button>
+          </article>
+
+          <article class="plan-card reveal">
+            <h3 class="plan-name" data-i18n="p3Name">Complete Heritage</h3>
+            <p class="plan-sub" data-i18n="p3Sub">Full Quran, Urdu, Islamiyat &amp; History or Siblings</p>
+            <div class="plan-price" data-pkr="42000">PKR 42,000/mo</div>
+            <div class="plan-pkr">Base: PKR 42,000 / month</div>
+            <ul class="plan-list">
+              <li><span class="check-dot">✓</span> Senior Specialist Female Educator (PK)</li>
+              <li><span class="check-dot">✓</span> 5 Live Sessions / Week (60 mins)</li>
+              <li><span class="check-dot">✓</span> All 4 Subjects or 2 Siblings Bundle</li>
+              <li><span class="check-dot">✓</span> GCSE / O-Level Exam &amp; Hifz Support</li>
+            </ul>
+            <button type="button" class="btn btn-obsidian" onclick="choosePlan('Complete Heritage (PKR 42,000/mo)')">
+              Start Free Trial
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker" data-i18n="howKicker">Simple, Respectful &amp; Transparent</div>
+          <h2 class="section-title" data-i18n="howTitle">How IlamMehal Works</h2>
+          <p class="section-desc" data-i18n="howDesc">From your first inquiry to consistent daily classes in three effortless steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-num">01</div>
+            <h3 data-i18n="st1Title">Share Your Child’s Needs</h3>
+            <p data-i18n="st1Desc">Select Quran, Urdu, Islamiyat, or History, pick your overseas country and preferred class slot, and tell us your child’s age and level.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">02</div>
+            <h3 data-i18n="st2Title">Take a Free 30-Min Trial</h3>
+            <p data-i18n="st2Desc">We pair you with a verified Pakistani female teacher matched to your timezone for a relaxed Zoom or WhatsApp video trial class.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">03</div>
+            <h3 data-i18n="st3Title">Begin Monthly Classes</h3>
+            <p data-i18n="st3Desc">Once you love the teacher’s style, start regular 1-on-1 lessons with clear monthly progress updates and convenient payment options.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker" data-i18n="revKicker">Words From Our Families</div>
+          <h2 class="section-title" data-i18n="revTitle">Trusted Across Continents</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              &ldquo;IlamMehal matched our 8-year-old daughter with a wonderful Hafiza sister from Lahore. Her Tajweed and daily Masnoon Duas improved remarkably within the very first month.&rdquo;
+            </p>
+            <div class="review-foot">
+              <div>
+                <strong>Mrs. Nadia Tariq</strong>
+                <span>Birmingham, United Kingdom 🇬🇧</span>
+              </div>
+              <span class="tag">Quran &amp; Islamiyat</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              &ldquo;Finding someone who teaches both spoken Urdu and Islamic &amp; Pakistani History in an engaging way for kids raised in Texas felt impossible until IlamMehal. Our kids genuinely look forward to class!&rdquo;
+            </p>
+            <div class="review-foot">
+              <div>
+                <strong>Dr. Salman &amp; Sana Qureshi</strong>
+                <span>Houston, USA 🇺🇸</span>
+              </div>
+              <span class="tag">Urdu &amp; History</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              &ldquo;Our teenage daughter is preparing for O-Level Islamiyat and Pakistan Studies from Toronto. Her Islamabad-based teacher explains timelines and exam techniques with extraordinary clarity.&rdquo;
+            </p>
+            <div class="review-foot">
+              <div>
+                <strong>Mrs. Saima Imran</strong>
+                <span>Toronto, Canada 🇨🇦</span>
+              </div>
+              <span class="tag">History &amp; Islamiyat</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="kicker" data-i18n="faqKicker">Questions &amp; Answers</div>
+          <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-grid" id="faqGrid">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn">
+              <span>Are all teachers on IlamMehal verified female teachers from Pakistan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Yes. Every teacher at IlamMehal is a qualified female educator from Pakistan (Hafiza, Qaria, Alimah, MA Urdu, BS Islamic Studies, and M.Phil History graduates), ensuring complete comfort for overseas mothers and daughters.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span>Which subjects can my child learn at IlamMehal?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              We teach four dedicated subjects: Quran &amp; Tajweed (Qaida, Nazra, Hifz), Urdu Language (Spoken, Reading, Writing, GCSE), Islamiyat (Duas, Namaz, Seerah, O-Level 2058), and Islamic &amp; Pakistani History (Heritage &amp; O-Level 2059).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span>How does the free trial class work?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Simply fill out the trial form below. We arrange a complimentary 20–30 minute 1-on-1 live class over Zoom, Google Meet, or WhatsApp Video so both parent and child can meet the teacher with zero obligation.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span>How do overseas parents pay monthly fees?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Monthly tuition is transparent and convenient via Wise, Remitly, TapTap Send, direct Pakistani Bank Transfer (IBAN), JazzCash, or Easypaisa — agreed only after you are delighted with the free trial.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span>What about time difference for UK, USA, Canada &amp; Australia?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Our female teachers cover morning, evening, and weekend Pakistan Standard Time (PKT) slots so families across every continent get convenient after-school or weekend schedules.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span>Can qualified female teachers in Pakistan apply to teach?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              Yes! Switch the form below to &ldquo;Apply as Female Teacher (PK)&rdquo; and submit your qualifications in Quran, Urdu, Islamiyat, or History to join IlamMehal’s verified faculty.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOK FREE TRIAL / TEACHER APPLY ==================== -->
+    <section id="book-trial" class="section section-alt">
+      <div class="container">
+        <div class="booking-wrap reveal">
+          <div>
+            <div class="kicker" data-i18n="bookKicker">Begin Your Journey Today</div>
+            <h2 class="section-title" data-i18n="bookTitle">Book a Free Trial or Join as a Female Teacher</h2>
+            <p class="section-desc" style="margin-bottom: 24px" data-i18n="bookDesc">
+              Fill in the quick form and send directly via WhatsApp or email — our coordinator responds swiftly to match you with the ideal Pakistani female educator.
+            </p>
+
+            <div class="stat-tile" style="margin-bottom: 12px">
+              <div style="font-size: 0.76rem; color: var(--text-ash); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700">
+                Official Support &amp; Admissions
+              </div>
+              <div style="font-size: 1rem; font-weight: 700; margin-top: 4px" id="displaySupportEmail">
+                admissions@ilammehal.com
+              </div>
+              <div style="font-size: 0.85rem; color: var(--text-silver); margin-top: 2px" id="displaySupportPhone">
+                WhatsApp: +92 300 0000000
+              </div>
+            </div>
+
+            <div class="stat-tile">
+              <div style="font-size: 0.84rem; color: var(--text-silver)">
+                ✦ <strong>Zero commitment trial</strong> — meet your female teacher live first.<br />
+                ✦ <strong>100% Privacy</strong> — respectful, family-safe online environment.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" id="tabParent" onclick="switchFormMode('parent')">
+                Overseas Parent (Free Trial)
+              </button>
+              <button type="button" class="tab-btn" id="tabTeacher" onclick="switchFormMode('teacher')">
+                Female Teacher (Apply)
+              </button>
+            </div>
+
+            <form id="inquiryForm">
+              <div class="field-grid">
+                <div>
+                  <label for="fName" class="field-label" id="lblName">Parent Full Name *</label>
+                  <input id="fName" type="text" required class="field-control" placeholder="e.g. Mrs. Nadia Tariq" />
+                </div>
+
+                <div>
+                  <label for="fLocation" class="field-label" id="lblLocation">Country &amp; City *</label>
+                  <input id="fLocation" type="text" required class="field-control" placeholder="e.g. Birmingham, UK" />
+                </div>
+
+                <div>
+                  <label for="fContact" class="field-label">WhatsApp Number / Email *</label>
+                  <input id="fContact" type="text" required class="field-control" placeholder="+44 / +92 or email" />
+                </div>
+
+                <div>
+                  <label for="fDetail" class="field-label" id="lblDetail">Child’s Age &amp; Gender</label>
+                  <input id="fDetail" type="text" class="field-control" placeholder="e.g. 8-year-old daughter" />
+                </div>
+
+                <div class="full">
+                  <span class="field-label">Subjects *</span>
+                  <div class="pill-checks" id="subjectPills">
+                    <button type="button" class="pill-check selected" data-subj="Quran">Quran &amp; Tajweed</button>
+                    <button type="button" class="pill-check" data-subj="Urdu">Urdu</button>
+                    <button type="button" class="pill-check" data-subj="Islamiyat">Islamiyat</button>
+                    <button type="button" class="pill-check" data-subj="History">History</button>
+                  </div>
+                </div>
+
+                <div class="full">
+                  <label for="fTiming" class="field-label" id="lblTiming">Preferred Timing / Plan</label>
+                  <input id="fTiming" type="text" class="field-control" placeholder="e.g. Mon–Fri • 5:00 PM UK (9:00 PM PKT)" />
+                </div>
+
+                <div class="full">
+                  <label for="fNotes" class="field-label" id="lblNotes">Additional Details</label>
+                  <textarea id="fNotes" rows="3" class="field-control" placeholder="Share current level, preferred teacher name, or any special request..."></textarea>
+                </div>
+
+                <div class="full" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+                  <button type="submit" class="btn btn-platinum" style="flex: 1">
+                    Submit &amp; Open WhatsApp →
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+              <div style="font-size: 2rem; margin-bottom: 8px">✓</div>
+              <h3 style="margin: 0 0 8px; font-size: 1.55rem">JazakAllah Khair! Request Ready</h3>
+              <p style="margin: 0 0 18px; font-size: 0.88rem; color: var(--text-silver)" id="successSummary"></p>
+              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+                <a id="waDirectLink" href="#" target="_blank" rel="noreferrer" class="btn btn-platinum btn-sm">
+                  Send via WhatsApp →
+                </a>
+                <button type="button" class="btn btn-obsidian btn-sm" onclick="resetBookingForm()">
+                  Send Another Request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom: 12px">
+              <div class="brand-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f8f9fb" stroke-width="1.8"><path d="M2 5.5C5.2 5.5 8.5 6.8 12 9.2C15.5 6.8 18.8 5.5 22 5.5V19C18.8 19 15.5 20.2 12 22C8.5 20.2 5.2 19 2 19V5.5Z"/><line x1="12" y1="9.2" x2="12" y2="22"/></svg>
+              </div>
+              <div class="brand-text">
+                <span class="brand-name">Ilam<span>Mehal</span></span>
+                <span class="brand-sub">عِلم مَحل • Palace of Knowledge</span>
+              </div>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-ash); max-width: 440px; margin: 0">
+              Empowering qualified female educators across Pakistan with dignified home-based online teaching while connecting overseas Pakistani children with Quran, Urdu, Islamiyat, and History.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="#subjects">Quran, Urdu, Islamiyat &amp; History</a></li>
+              <li><a href="#teachers">Verified Female Teachers</a></li>
+              <li><a href="#pkt-tool">PKT Timezone Converter</a></li>
+              <li><a href="#plans">Monthly Tuition Plans</a></li>
+              <li><a href="#book-trial">Book a Free Trial</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Trust &amp; Policies</h4>
+            <ul class="footer-links">
+              <li><button type="button" onclick="openLegal('safety')">Female Teacher Verification</button></li>
+              <li><button type="button" onclick="openLegal('privacy')">Privacy Policy</button></li>
+              <li><button type="button" onclick="openLegal('terms')">Terms of Service</button></li>
+              <li><a href="#faq">Frequently Asked Questions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="yearNow"></span> IlamMehal. All rights reserved.</span>
+          <span>Online Quran, Urdu, Islamiyat &amp; History • Female Teachers from Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== LEGAL / TRUST MODAL ==================== -->
+    <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="legalTitle">Policy</h3>
+          <button type="button" class="close-btn" onclick="closeLegal()" aria-label="Close">×</button>
+        </div>
+        <div id="legalBody" style="font-size: 0.89rem; color: var(--text-silver); line-height: 1.7"></div>
+      </div>
+    </div>
+
+    <script>
+      /* =====================================================================
+         1. SITE CONFIG — UPDATE YOUR OFFICIAL WHATSAPP & EMAIL HERE
+         ===================================================================== */
+      const ILAMMEHAL_CONFIG = {
+        brand: 'IlamMehal',
+        whatsappNumber: '+92 300 0000000',
+        whatsappDigits: '923000000000', // Replace with your real WhatsApp (country code + number, no + or spaces)
+        email: 'admissions@ilammehal.com',
+      };
+
+      document.getElementById('displaySupportEmail').textContent = ILAMMEHAL_CONFIG.email;
+      document.getElementById('displaySupportPhone').textContent = 'WhatsApp: ' + ILAMMEHAL_CONFIG.whatsappNumber;
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      /* =====================================================================
+         2. CURRENCY CONVERTER
+         ===================================================================== */
+      const CURRENCIES = {
+        PKR: { symbol: 'PKR ', rate: 1 },
+        GBP: { symbol: '£', rate: 1 / 355 },
+        USD: { symbol: '$', rate: 1 / 280 },
+        CAD: { symbol: 'CA$', rate: 1 / 202 },
+        AED: { symbol: 'AED ', rate: 1 / 76 },
+        AUD: { symbol: 'A$', rate: 1 / 180 },
+        EUR: { symbol: '€', rate: 1 / 302 },
+      };
+
+      let currentCurrency = 'PKR';
+
+      function formatFee(pkrAmount) {
+        const cfg = CURRENCIES[currentCurrency] || CURRENCIES.PKR;
+        if (currentCurrency === 'PKR') return 'PKR ' + Number(pkrAmount).toLocaleString() + '/mo';
+        return cfg.symbol + Math.max(1, Math.round(pkrAmount * cfg.rate)).toLocaleString() + '/mo';
+      }
+
+      function updateAllPrices() {
+        document.querySelectorAll('[data-pkr]').forEach((el) => {
+          el.textContent = formatFee(Number(el.getAttribute('data-pkr')));
+        });
+        renderTeachers(activeTeacherFilter);
+      }
+
+      document.getElementById('currencySelect').addEventListener('change', (e) => {
+        currentCurrency = e.target.value;
+        updateAllPrices();
+      });
+
+      /* =====================================================================
+         3. VERIFIED FEMALE TEACHERS DATA & FILTERING
+         ===================================================================== */
+      const TEACHERS = [
+        {
+          name: 'Hafiza Maryam Siddiqui',
+          initials: 'MS',
+          city: 'Lahore, Pakistan',
+          rating: '4.9',
+          subjects: ['Quran', 'Islamiyat'],
+          qual: 'Hafiza-e-Quran, Alimah & BS Islamic Studies',
+          bio: '5+ years teaching Noorani Qaida, Tajweed makharij, and Masnoon Duas to UK and Canadian Pakistani children using gentle, engaging slides.',
+          pkt: '6:00 PM – 11:30 PM PKT (UK / USA / Canada)',
+          feePKR: 25000,
+        },
+        {
+          name: 'Ms. Sana Malik',
+          initials: 'SM',
+          city: 'Islamabad, Pakistan',
+          rating: '4.9',
+          subjects: ['History', 'Urdu'],
+          qual: 'M.Phil History (QAU) & B.Ed',
+          bio: 'Brings Islamic Golden Age, Mughal heritage, Pakistan Movement, and O-Level Pakistan Studies (2059) to life with timelines and storytelling.',
+          pkt: '6:00 PM – 11:30 PM PKT & Weekends',
+          feePKR: 34000,
+        },
+        {
+          name: 'Zainab Fatima',
+          initials: 'ZF',
+          city: 'Islamabad, Pakistan',
+          rating: '5.0',
+          subjects: ['Urdu', 'Islamiyat'],
+          qual: 'M.Phil Urdu Literature (NUML) & B.Ed',
+          bio: 'Helps overseas-born kids speak polite, fluent Urdu and read storybooks confidently, with custom worksheets and GCSE Urdu preparation.',
+          pkt: '5:00 PM – 11:00 PM PKT (Flexible)',
+          feePKR: 32000,
+        },
+        {
+          name: 'Ustaza Fatima Batool',
+          initials: 'FB',
+          city: 'Multan, Pakistan',
+          rating: '5.0',
+          subjects: ['Quran', 'Islamiyat', 'History'],
+          qual: 'MA Arabic & Islamic Studies + Alimah',
+          bio: '8 years mentoring pre-teens and teens abroad through Quran translation, Cambridge O-Level Islamiyat (2058), and Islamic History.',
+          pkt: '7:00 PM – 12:00 AM PKT (USA & Canada)',
+          feePKR: 36000,
+        },
+        {
+          name: 'Ustaza Khadija Noor',
+          initials: 'KN',
+          city: 'Karachi, Pakistan',
+          rating: '4.8',
+          subjects: ['Quran', 'Urdu', 'Islamiyat'],
+          qual: 'MA Islamiyat (KU) + Tajweed Sanad',
+          bio: 'Morning PKT specialist offering complete all-in-one Quran, Urdu, and Islamiyat lessons — ideal for families in Australia, UAE, and Europe.',
+          pkt: '9:00 AM – 3:00 PM PKT (Australia & UAE)',
+          feePKR: 35000,
+        },
+        {
+          name: 'Qaria Amina Farooq',
+          initials: 'AF',
+          city: 'Rawalpindi, Pakistan',
+          rating: '4.9',
+          subjects: ['Quran'],
+          qual: 'Certified Qaria (Tajweed & Qiraat)',
+          bio: '7 years teaching Complete Hifz and Nazra with clear makharij demonstration for young children and sisters in Birmingham, London, and Dubai.',
+          pkt: '4:00 PM – 10:30 PM PKT (Mon–Sat)',
+          feePKR: 22000,
+        },
+      ];
+
+      let activeTeacherFilter = 'All';
+
+      function renderTeachers(filter) {
+        activeTeacherFilter = filter;
+        const grid = document.getElementById('teachersGrid');
+        const list =
+          filter === 'All'
+            ? TEACHERS
+            : TEACHERS.filter((t) => t.subjects.includes(filter));
+
+        grid.innerHTML = list
+          .map(
+            (t) => `
+          <article class="teacher-card">
+            <div class="teacher-head">
+              <div class="avatar">${t.initials}</div>
+              <div>
+                <h3 class="teacher-name">${t.name}</h3>
+                <div class="teacher-loc">${t.city}</div>
+              </div>
+              <span class="rating-pill">★ ${t.rating}</span>
+            </div>
+
+            <div class="tag-row">
+              ${t.subjects.map((s) => `<span class="tag">${s}</span>`).join('')}
+              <span class="tag verified">Verified Female Tutor</span>
+            </div>
+
+            <div class="teacher-qual">${t.qual}</div>
+            <p class="teacher-bio">${t.bio}</p>
+
+            <div class="teacher-meta">
+              <strong>PKT Availability:</strong> ${t.pkt}
+            </div>
+
+            <div class="teacher-foot">
+              <div>
+                <div class="price-big">${formatFee(t.feePKR)}</div>
+                <div class="price-sub">Free 25-Min Trial Class</div>
+              </div>
+              <button type="button" class="btn btn-platinum btn-sm" onclick="bookTeacher('${t.name.replace(/'/g, "\\'")}', '${t.subjects[0]}')">
+                Book Trial
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('#teacherFilters .filter-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#teacherFilters .filter-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTeachers(btn.getAttribute('data-filter'));
+        });
+      });
+
+      renderTeachers('All');
+
+      /* =====================================================================
+         4. OVERSEAS <-> PKT LIVE TIMEZONE CONVERTER
+         ===================================================================== */
+      const tzRegion = document.getElementById('tzRegion');
+      const tzHour = document.getElementById('tzHour');
+      const tzMin = document.getElementById('tzMin');
+
+      function format12h(totalMins) {
+        const norm = ((totalMins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(norm / 60);
+        const m = norm % 60;
+        const suffix = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+      }
+
+      for (let h = 7; h <= 22; h++) {
+        const opt = document.createElement('option');
+        opt.value = h;
+        opt.textContent = format12h(h * 60);
+        if (h === 17) opt.selected = true;
+        tzHour.appendChild(opt);
+      }
+
+      function getOffsetMinutes(iana, now) {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: iana,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23',
+          }).formatToParts(now);
+          const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+          const asUtc = Date.UTC(+map.year, +map.month - 1, +map.day, +map.hour, +map.minute, +map.second);
+          return Math.round((asUtc - now.getTime()) / 60000);
+        } catch {
+          return 0;
+        }
+      }
+
+      function liveClockStr(iana, now) {
+        try {
+          return new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+            timeZone: iana,
+          }).format(now);
+        } catch {
+          return '--:--';
+        }
+      }
+
+      let latestScheduleString = '';
+
+      function updateTimezone() {
+        const now = new Date();
+        const opt = tzRegion.options[tzRegion.selectedIndex];
+        const iana = tzRegion.value;
+        const label = opt.getAttribute('data-label');
+        const tzShort = opt.getAttribute('data-tz');
+
+        document.getElementById('livePktClock').textContent = liveClockStr('Asia/Karachi', now);
+        document.getElementById('liveRegionLabel').textContent = label;
+        document.getElementById('liveLocalClock').textContent = liveClockStr(iana, now);
+
+        const localOffset = getOffsetMinutes(iana, now);
+        const diff = 300 - localOffset; // PKT is UTC+5 (300 min)
+        const localTotal = Number(tzHour.value) * 60 + Number(tzMin.value);
+        const pktTotal = localTotal + diff;
+        const shift = pktTotal >= 1440 ? ' (+1 Day)' : pktTotal < 0 ? ' (Prev Day)' : '';
+        const pktStr = `${format12h(pktTotal)} PKT${shift}`;
+        const pktHour = Math.floor((((pktTotal % 1440) + 1440) % 1440) / 60);
+
+        document.getElementById('tzResult').textContent = pktStr;
+        document.getElementById('tzHint').textContent =
+          pktHour >= 9 && pktHour <= 23
+            ? '✦ Excellent match — many Pakistani female teachers are free in this slot'
+            : 'Late-night PKT slot — try an earlier local time for wider availability';
+
+        latestScheduleString = `Mon–Fri • ${format12h(localTotal)} ${tzShort} (${pktStr})`;
+      }
+
+      tzRegion.addEventListener('change', updateTimezone);
+      tzHour.addEventListener('change', updateTimezone);
+      tzMin.addEventListener('change', updateTimezone);
+      updateTimezone();
+      setInterval(updateTimezone, 30000);
+
+      document.getElementById('useTimingBtn').addEventListener('click', () => {
+        const opt = tzRegion.options[tzRegion.selectedIndex];
+        switchFormMode('parent');
+        document.getElementById('fLocation').value = opt.getAttribute('data-country');
+        document.getElementById('fTiming').value = latestScheduleString;
+        document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* =====================================================================
+         5. BOOKING / TEACHER APPLICATION FORM (STATIC-HOST READY)
+         ===================================================================== */
+      let formMode = 'parent';
+
+      function switchFormMode(mode) {
+        formMode = mode;
+        document.getElementById('tabParent').classList.toggle('active', mode === 'parent');
+        document.getElementById('tabTeacher').classList.toggle('active', mode === 'teacher');
+
+        if (mode === 'parent') {
+          document.getElementById('lblName').textContent = 'Parent Full Name *';
+          document.getElementById('fName').placeholder = 'e.g. Mrs. Nadia Tariq';
+          document.getElementById('lblLocation').textContent = 'Country & City *';
+          document.getElementById('fLocation').placeholder = 'e.g. Birmingham, UK';
+          document.getElementById('lblDetail').textContent = 'Child’s Age & Gender';
+          document.getElementById('fDetail').placeholder = 'e.g. 8-year-old daughter';
+          document.getElementById('lblTiming').textContent = 'Preferred Timing / Plan';
+          document.getElementById('fTiming').placeholder = 'e.g. Mon–Fri • 5:00 PM UK (9:00 PM PKT)';
+        } else {
+          document.getElementById('lblName').textContent = 'Female Teacher Full Name *';
+          document.getElementById('fName').placeholder = 'e.g. Hafiza Ayesha Noor';
+          document.getElementById('lblLocation').textContent = 'City in Pakistan *';
+          document.getElementById('fLocation').placeholder = 'e.g. Lahore, Karachi, Islamabad';
+          document.getElementById('lblDetail').textContent = 'Qualification & Experience';
+          document.getElementById('fDetail').placeholder = 'e.g. Hafiza / MA Urdu / M.Phil History (4 yrs)';
+          document.getElementById('lblTiming').textContent = 'Available PKT Timings';
+          document.getElementById('fTiming').placeholder = 'e.g. 6:00 PM – 11:30 PM PKT';
+        }
+        resetBookingForm();
+      }
+
+      document.querySelectorAll('#subjectPills .pill-check').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pill.classList.toggle('selected');
+        });
+      });
+
+      function setSelectedSubject(subj) {
+        document.querySelectorAll('#subjectPills .pill-check').forEach((p) => {
+          p.classList.toggle('selected', p.getAttribute('data-subj') === subj);
+        });
+      }
+
+      function selectSubjectAndBook(subj) {
+        switchFormMode('parent');
+        setSelectedSubject(subj);
+        document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function bookTeacher(teacherName, primarySubj) {
+        switchFormMode('parent');
+        setSelectedSubject(primarySubj);
+        document.getElementById('fNotes').value = `Requested free trial class with ${teacherName}.`;
+        document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function choosePlan(planName) {
+        switchFormMode('parent');
+        document.getElementById('fTiming').value = planName;
+        document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function resetBookingForm() {
+        document.getElementById('inquiryForm').style.display = 'block';
+        document.getElementById('formSuccess').classList.remove('visible');
+      }
+
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selectedSubjects = Array.from(document.querySelectorAll('#subjectPills .pill-check.selected')).map(
+          (p) => p.getAttribute('data-subj')
+        );
+        const subjectsText = selectedSubjects.length ? selectedSubjects.join(', ') : 'Quran';
+
+        const name = document.getElementById('fName').value.trim();
+        const loc = document.getElementById('fLocation').value.trim();
+        const contact = document.getElementById('fContact').value.trim();
+        const detail = document.getElementById('fDetail').value.trim();
+        const timing = document.getElementById('fTiming').value.trim();
+        const notes = document.getElementById('fNotes').value.trim();
+
+        const header =
+          formMode === 'parent'
+            ? `Assalam-o-Alaikum IlamMehal! Free Trial Request:`
+            : `Assalam-o-Alaikum IlamMehal! Female Teacher Application:`;
+
+        const msg = [
+          header,
+          `Name: ${name}`,
+          `Location: ${loc}`,
+          `Contact: ${contact}`,
+          `Subjects: ${subjectsText}`,
+          detail ? `Details: ${detail}` : '',
+          timing ? `Timing/Plan: ${timing}` : '',
+          notes ? `Notes: ${notes}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const waUrl = `https://wa.me/${ILAMMEHAL_CONFIG.whatsappDigits}?text=${encodeURIComponent(msg)}`;
+        document.getElementById('waDirectLink').href = waUrl;
+        document.getElementById('successSummary').textContent =
+          `Thank you, ${name}! Your ${subjectsText} request is formatted and ready to send directly to IlamMehal Admissions on WhatsApp.`;
+        document.getElementById('inquiryForm').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('visible');
+      });
+
+      /* =====================================================================
+         6. FAQ ACCORDION, MOBILE NAV & LEGAL MODAL
+         ===================================================================== */
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      mobileToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('open');
+      });
+      navMenu.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => navMenu.classList.remove('open'));
+      });
+
+      const LEGAL_DOCS = {
+        safety: {
+          title: 'Female Teacher Verification Standard',
+          body: '<p><strong>1. Female-Only Pakistani Educators:</strong> Every teacher on IlamMehal is a verified female graduate or certified Hafiza/Qaria/Alimah residing in Pakistan.</p><p><strong>2. Parent-Supervised Trials:</strong> We recommend parents attend the complimentary 20–30 minute trial class to verify teaching rapport, Tajweed/Urdu fluency, and audio-video clarity.</p>',
+        },
+        privacy: {
+          title: 'Privacy Policy — IlamMehal',
+          body: '<p>IlamMehal respects the dignity and privacy of overseas Pakistani families and female educators. Contact details submitted in trial or teacher applications are used exclusively for scheduling educational sessions and are never sold or shared with third-party marketers.</p>',
+        },
+        terms: {
+          title: 'Terms of Service — IlamMehal',
+          body: '<p>IlamMehal facilitates 1-on-1 online tuition in Quran, Urdu, Islamiyat, and History. Schedules and monthly tuition are finalized transparently after your complimentary trial class, with respectful conduct expected from all families and educators.</p>',
+        },
+      };
+
+      function openLegal(key) {
+        const doc = LEGAL_DOCS[key] || LEGAL_DOCS.privacy;
+        document.getElementById('legalTitle').textContent = doc.title;
+        document.getElementById('legalBody').innerHTML = doc.body;
+        document.getElementById('legalModal').classList.add('open');
+      }
+
+      function closeLegal() {
+        document.getElementById('legalModal').classList.remove('open');
+      }
+
+      document.getElementById('legalModal').addEventListener('click', (e) => {
+        if (e.target.id === 'legalModal') closeLegal();
+      });
+
+      /* =====================================================================
+         7. BILINGUAL ENGLISH / URDU (RTL) SWITCHER
+         ===================================================================== */
+      const I18N = {
+        en: {
+          dir: 'ltr',
+          brandSub: 'Palace of Knowledge • Online Academy',
+          navSubjects: 'Subjects',
+          navTeachers: 'Female Teachers',
+          navPkt: 'PKT Converter',
+          navPlans: 'Tuition Plans',
+          navFaq: 'FAQ',
+          navCta: 'Book Free Trial',
+          heroEyebrow: 'Verified Pakistani Female Tutors • Overseas Homes Worldwide',
+          heroTitleA: 'Timeless',
+          heroTitleB: 'Quran, Urdu, Islamiyat & History',
+          heroTitleC: 'Classes for Overseas Pakistani Children',
+          heroDesc:
+            'IlamMehal connects Pakistani families living in the UK, USA, Canada, UAE, Australia, and Europe with verified female teachers from Pakistan for warm, structured 1-on-1 online lessons at flexible PKT schedules.',
+          heroBtnPrimary: 'Book Free 30-Min Trial →',
+          heroBtnSecondary: 'Meet Female Teachers',
+          trust1: '100% Verified Female Teachers (PK)',
+          trust2: 'Flexible Overseas + PKT Timings',
+          trust3: 'Free Trial Before Enrollment',
+          monolithSub: 'Faith • Language • Heritage • History Across Borders',
+          stat1: 'Core Subjects Taught',
+          stat2: 'Female Educators (PK)',
+          stat3: 'Overseas Countries',
+          stat4: 'Parent Satisfaction',
+          monolithLive: '1-on-1 Live via Zoom & WhatsApp',
+          servingLabel: 'Trusted by Families In',
+          subjKicker: 'Our Four Pillars of Learning',
+          subjTitle: 'Quran, Urdu, Islamiyat & History',
+          subjDesc:
+            'Thoughtfully crafted 1-on-1 lessons designed for children growing up abroad — blending authentic Islamic roots, confident Urdu fluency, and pride in Islamic & Pakistani history.',
+          sQuranTitle: 'Quran & Tajweed',
+          sQuranDesc: 'Patient, accurate recitation with proper makharij by certified Hafiza and Qaria female teachers.',
+          sUrduTitle: 'Urdu Language',
+          sUrduDesc: 'Help overseas-born children speak polite, confident Urdu with grandparents and read books effortlessly.',
+          sIslTitle: 'Islamiyat & Tarbiyah',
+          sIslDesc: 'Practical Islamic character, daily worship, Seerah, and answering modern youth questions with wisdom.',
+          sHistTitle: 'Islamic & Pakistani History',
+          sHistDesc: 'Engaging visual storytelling covering Muslim heritage, civilization, and the roots of Pakistan.',
+          bookSubject: 'Book Free Trial',
+          teachKicker: 'Handpicked Educators Across Pakistan',
+          teachTitle: 'Meet Verified Female Teachers',
+          teachDesc:
+            'Filter our qualified female teachers from Lahore, Islamabad, Karachi, and Multan by subject and request a complimentary trial session directly.',
+          tzKicker: 'Effortless Scheduling Across Time Zones',
+          tzTitle: 'Overseas ↔ Pakistan (PKT) Time Converter',
+          tzDesc:
+            'Choose your region and ideal after-school class time to instantly see the matching Pakistan Standard Time (PKT) slot for your teacher.',
+          tzRegionLabel: 'Your Overseas Region',
+          tzTimeLabel: 'Preferred Local Time',
+          tzEqLabel: 'Pakistan Time (PKT)',
+          tzUseBtn: 'Use in Trial Form →',
+          planKicker: 'Clear & Honest Monthly Tuition',
+          planTitle: 'Flexible Plans for Every Family',
+          planDesc: 'Switch currencies in the top bar anytime. Every plan begins with a free 20–30 minute trial class and direct monthly coordination.',
+          p1Name: 'Weekend & Starter',
+          p1Sub: 'Ideal for Urdu, Islamiyat, or History (2–3 days/wk)',
+          p2Name: 'Daily Foundation',
+          p2Sub: 'Best for Quran Tajweed + Urdu or Islamiyat (5 days/wk)',
+          p3Name: 'Complete Heritage',
+          p3Sub: 'Full Quran, Urdu, Islamiyat & History or Siblings',
+          howKicker: 'Simple, Respectful & Transparent',
+          howTitle: 'How IlamMehal Works',
+          howDesc: 'From your first inquiry to consistent daily classes in three effortless steps.',
+          st1Title: 'Share Your Child’s Needs',
+          st1Desc: 'Select Quran, Urdu, Islamiyat, or History, pick your overseas country and preferred class slot, and tell us your child’s age and level.',
+          st2Title: 'Take a Free 30-Min Trial',
+          st2Desc: 'We pair you with a verified Pakistani female teacher matched to your timezone for a relaxed Zoom or WhatsApp video trial class.',
+          st3Title: 'Begin Monthly Classes',
+          st3Desc: 'Once you love the teacher’s style, start regular 1-on-1 lessons with clear monthly progress updates and convenient payment options.',
+          revKicker: 'Words From Our Families',
+          revTitle: 'Trusted Across Continents',
+          faqKicker: 'Questions & Answers',
+          faqTitle: 'Frequently Asked Questions',
+          bookKicker: 'Begin Your Journey Today',
+          bookTitle: 'Book a Free Trial or Join as a Female Teacher',
+          bookDesc: 'Fill in the quick form and send directly via WhatsApp or email — our coordinator responds swiftly to match you with the ideal Pakistani female educator.',
+        },
+        ur: {
+          dir: 'rtl',
+          brandSub: 'عِلم مَحل • آن لائن اکیڈمی',
+          navSubjects: 'مضامین',
+          navTeachers: 'خواتین اساتذہ',
+          navPkt: 'وقت کنورٹر',
+          navPlans: 'فیس پلانز',
+          navFaq: 'سوالات',
+          navCta: 'مفت ٹرائل بُک کریں',
+          heroEyebrow: 'پاکستان کی تصدیق شدہ خواتین اساتذہ • بیرونِ ملک پاکستانی خاندان',
+          heroTitleA: 'بیرونِ ملک بچوں کے لیے آن لائن',
+          heroTitleB: 'قرآن، اردو، اسلامیات اور تاریخ',
+          heroTitleC: 'کی معیاری تعلیم',
+          heroDesc:
+            'عِلم محل برطانیہ، امریکہ، کینیڈا، یو اے ای، آسٹریلیا اور یورپ میں مقیم پاکستانی خاندانوں کو پاکستان کی قابل خواتین اساتذہ سے جوڑتا ہے تاکہ بچے گھر بیٹھے باعزت ماحول میں سیکھ سکیں۔',
+          heroBtnPrimary: 'مفت 30 منٹ ٹرائل بُک کریں ←',
+          heroBtnSecondary: 'خواتین اساتذہ دیکھیں',
+          trust1: '100% تصدیق شدہ خواتین اساتذہ (پاکستان)',
+          trust2: 'آسان مقامی اور پاکستانی وقت (PKT)',
+          trust3: 'داخلے سے پہلے مفت ٹرائل کلاس',
+          monolithSub: 'دین • زبان • تہذیب • اسلامی و پاکستانی تاریخ',
+          stat1: 'بنیادی مضامین',
+          stat2: 'خواتین اساتذہ',
+          stat3: 'اوورسیز ممالک',
+          stat4: 'والدین کا اعتماد',
+          monolithLive: 'زوم اور واٹس ایپ پر لائیو 1-on-1 کلاسز',
+          servingLabel: 'دنیا بھر کے پاکستانی والدین کا اعتماد',
+          subjKicker: 'تعلیم کے چار بنیادی ستون',
+          subjTitle: 'قرآن، اردو، اسلامیات اور تاریخ',
+          subjDesc:
+            'سمندر پار نئی نسل کے لیے خاص طور پر ترتیب دی گئی آن لائن کلاسز — جن میں قرآنِ پاک، اردو بول چال، اسلامی تربیت اور تاریخ شامل ہیں۔',
+          sQuranTitle: 'قرآن و تجوید',
+          sQuranDesc: 'ماہر حافظہ اور قاریہ خواتین اساتذہ کے ساتھ نورانی قاعدہ، ناظرہ مع تجوید اور حفظِ قرآن۔',
+          sUrduTitle: 'اردو زبان',
+          sUrduDesc: 'بچوں کو اعتماد کے ساتھ اردو بولنا، پڑھنا، لکھنا اور جی سی ایس ای / او لیول اردو کی تیاری۔',
+          sIslTitle: 'اسلامیات و تربیت',
+          sIslDesc: 'مسنون دعائیں، نماز، سیرتِ طیبہ، اسلامی آداب اور کیمبرج او لیول اسلامیات (2058)۔',
+          sHistTitle: 'اسلامی و پاکستانی تاریخ',
+          sHistDesc: 'تاریخِ اسلام، خلافتِ راشدہ، تحریکِ پاکستان اور او لیول مطالعہ پاکستان (2059) کی دلچسپ تدریس۔',
+          bookSubject: 'مفت ٹرائل بُک کریں',
+          teachKicker: 'پاکستان بھر سے منتخب اساتذہ',
+          teachTitle: 'تصدیق شدہ خواتین اساتذہ سے ملیں',
+          teachDesc: 'لاہور، اسلام آباد، کراچی اور ملتان کی تعلیم یافتہ خواتین اساتذہ کے پروفائلز دیکھیں اور براہِ راست مفت ٹرائل بُک کریں۔',
+          tzKicker: 'ٹائم زون کی الجھن ختم',
+          tzTitle: 'اوورسیز اور پاکستانی وقت (PKT) کنورٹر',
+          tzDesc: 'اپنا ملک اور کلاس کا وقت منتخب کریں اور فوری طور پر پاکستان کا درست وقت دیکھیں۔',
+          tzRegionLabel: 'آپ کا ملک / ٹائم زون',
+          tzTimeLabel: 'آپ کا پسندیدہ مقامی وقت',
+          tzEqLabel: 'پاکستان کا درست وقت (PKT)',
+          tzUseBtn: 'فارم میں شامل کریں ←',
+          planKicker: 'شفاف اور مناسب ماہانہ فیس',
+          planTitle: 'ہر خاندان کے لیے آسان پلانز',
+          planDesc: 'اوپر سے اپنی کرنسی تبدیل کریں۔ ہر پلان کے آغاز میں 20 تا 30 منٹ کی مفت ٹرائل کلاس شامل ہے۔',
+          p1Name: 'ویک اینڈ / اسٹارٹر پلان',
+          p1Sub: 'اردو، اسلامیات یا تاریخ کے لیے بہترین (2-3 دن)',
+          p2Name: 'ڈیلی فاؤنڈیشن پلان',
+          p2Sub: 'قرآن تجوید کے ساتھ اردو یا اسلامیات (5 دن)',
+          p3Name: 'مکمل ہیرٹیج / بہن بھائی پلان',
+          p3Sub: 'چاروں مضامین یا دو بچوں کے لیے مکمل پیکیج',
+          howKicker: 'آسان اور معتبر طریقہ کار',
+          howTitle: 'عِلم محل کیسے کام کرتا ہے؟',
+          howDesc: 'صرف تین آسان مراحل میں اپنے بچے کی باقاعدہ آن لائن کلاسز شروع کریں۔',
+          st1Title: 'اپنی ضرورت درج کریں',
+          st1Desc: 'قرآن، اردو، اسلامیات یا تاریخ منتخب کریں اور اپنا ملک، وقت اور بچے کی عمر لکھیں۔',
+          st2Title: 'مفت 30 منٹ ٹرائل کلاس لیں',
+          st2Desc: 'ہم آپ کے وقت کے مطابق تصدیق شدہ خاتون استاد کے ساتھ زوم یا واٹس ایپ پر مفت ٹرائل طے کرتے ہیں۔',
+          st3Title: 'باقاعدہ کلاسز شروع کریں',
+          st3Desc: 'مطمئن ہونے کے بعد ہفتہ وار رپورٹ اور آسان فیس کے ساتھ باقاعدہ 1-on-1 کلاسز شروع کریں۔',
+          revKicker: 'اوورسیز والدین کے تأثرات',
+          revTitle: 'دنیا بھر کے خاندانوں کا اعتماد',
+          faqKicker: 'اہم سوالات و جوابات',
+          faqTitle: 'اکثر پوچھے جانے والے سوالات',
+          bookKicker: 'آج ہی آغاز کریں',
+          bookTitle: 'مفت ٹرائل بُک کریں یا خاتون استاد کے طور پر جوائن کریں',
+          bookDesc: 'نیچے دیا گیا مختصر فارم پُر کریں اور ایک کلک میں واٹس ایپ پر عِلم محل ایڈمیشن ٹیم کو بھیج دیں۔',
+        },
+      };
+
+      function applyLanguage(lang) {
+        const dict = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        document.body.classList.toggle('rtl-mode', lang === 'ur');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('.lang-switch button').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+      }
+
+      document.querySelectorAll('.lang-switch button').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
+
+      /* =====================================================================
+         8. SCROLL REVEAL ANIMATION
+         ===================================================================== */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+  </body>
 </html>
